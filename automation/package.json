@@ -1,0 +1,22 @@
+{
+  "name": "campuspe-qa-automation",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript test suite for CampusPe pre-production",
+  "scripts": {
+    "auth:save": "ts-node utils/auth-save.ts",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "test:api": "playwright test tests/api.spec.ts --project=chromium",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  }
+}

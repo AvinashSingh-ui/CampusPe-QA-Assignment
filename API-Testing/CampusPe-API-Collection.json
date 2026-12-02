@@ -1,0 +1,394 @@
+{
+  "info": {
+    "_postman_id": "a7b8c9d0-1122-4455-8899-campuspe-preprod",
+    "name": "CampusPe Pre-Production API Collection (Sanitized)",
+    "description": "Authorized, non-destructive API collection derived from live Chrome DevTools inspection of https://preprod-5927.campuspe.com/. All tokens, cookies, and PII are replaced with Postman environment variables or <REDACTED>.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api-preprod.campuspe.com",
+      "type": "string"
+    },
+    {
+      "key": "origin",
+      "value": "https://preprod-5927.campuspe.com",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "<REDACTED_BEARER_TOKEN>",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth & Session",
+      "item": [
+        {
+          "name": "GET Current Authenticated User (/api/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 or 304', function () {",
+                  "  pm.expect([200, 304]).to.include(pm.response.code);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('User object exists', function () {",
+                  "    pm.expect(json.data.user).to.be.an('object');",
+                  "  });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Current User - Unauthenticated Negative Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Unauthenticated request rejected with 401', function () {",
+                  "  pm.expect(pm.response.code).to.eql(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile & Locations",
+      "item": [
+        {
+          "name": "GET Candidate Profile & Completeness (/api/profile)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profile"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 or 304', function () {",
+                  "  pm.expect([200, 304]).to.include(pm.response.code);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Countries List (/api/locations/countries)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/locations/countries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations", "countries"]
+            }
+          }
+        },
+        {
+          "name": "GET Tracker Inbox Messages (/api/profile/inbox)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/profile/inbox",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profile", "inbox"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs Discovery & AI Search",
+      "item": [
+        {
+          "name": "GET Recommended Jobs (/api/jobs/recommended)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/recommended?offset=0&limit=24&board=all&country=india&remote=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "jobs", "recommended"],
+              "query": [
+                { "key": "offset", "value": "0" },
+                { "key": "limit", "value": "24" },
+                { "key": "board", "value": "all" },
+                { "key": "country", "value": "india" },
+                { "key": "remote", "value": "false" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Live Jobs - India Default (/api/jobs/live)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/live?country=india&sort=recommended&limit=20&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "jobs", "live"],
+              "query": [
+                { "key": "country", "value": "india" },
+                { "key": "sort", "value": "recommended" },
+                { "key": "limit", "value": "20" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Live Jobs - Search Query (remote python internship)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/live?country=india&sort=recommended&limit=20&q=remote+python+internship&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "jobs", "live"],
+              "query": [
+                { "key": "country", "value": "india" },
+                { "key": "sort", "value": "recommended" },
+                { "key": "limit", "value": "20" },
+                { "key": "q", "value": "remote python internship" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Live Jobs - Negative Boundary (>200 char query)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/live?country=all&sort=recommended&limit=20&q=software+engineering+internship+remote+full+stack+developer+python+typescript+playwright+testing+automation+qa+engineer+backend+frontend+cloud+data+science+analytics+machine+learning+devops+platform+product+security+reliability+systems+architecture+distributed+microservices+api+integration&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "jobs", "live"],
+              "query": [
+                { "key": "country", "value": "all" },
+                { "key": "sort", "value": "recommended" },
+                { "key": "limit", "value": "20" },
+                { "key": "q", "value": "software engineering internship remote full stack developer python typescript playwright testing automation qa engineer backend frontend cloud data science analytics machine learning devops platform product security reliability systems architecture distributed microservices api integration" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns 400 VALIDATION_ERROR for q > 200 chars', function () {",
+                  "  pm.expect(pm.response.code).to.eql(400);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.error.code).to.eql('VALIDATION_ERROR');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Saved Jobs (/api/jobs/saved)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/saved",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "jobs", "saved"]
+            }
+          }
+        },
+        {
+          "name": "POST Track Filter Telemetry (/api/jobs/live/track)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"filter\",\n  \"session\": \"<REDACTED_SESSION_ID>\",\n  \"meta\": {\n    \"type\": [\"Internship\"],\n    \"workplace\": [],\n    \"experience\": [],\n    \"salary\": [],\n    \"category\": [],\n    \"days\": 0,\n    \"location\": \"\",\n    \"country\": \"india\",\n    \"sort\": \"recommended\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/live/track",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "jobs", "live", "track"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Automation, Billing & Integrations",
+      "item": [
+        {
+          "name": "GET Automation Boards (/api/automation/boards)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/automation/boards",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "automation", "boards"]
+            }
+          }
+        },
+        {
+          "name": "GET Automation Runs (/api/automation/runs)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/automation/runs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "automation", "runs"]
+            }
+          }
+        },
+        {
+          "name": "GET Billing Plans (/api/billing/plans)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/billing/plans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "billing", "plans"]
+            }
+          }
+        },
+        {
+          "name": "GET Active LinkedIn Runs (/api/platform/runs/active)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/platform/runs/active?platform=linkedin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "platform", "runs", "active"],
+              "query": [{ "key": "platform", "value": "linkedin" }]
+            }
+          }
+        },
+        {
+          "name": "GET Naukri Integration Setup (/api/job-connections/naukri/setup)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Origin", "value": "{{origin}}" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/job-connections/naukri/setup",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "job-connections", "naukri", "setup"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

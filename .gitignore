@@ -1,0 +1,19 @@
+# Dependencies & build artifacts
+node_modules/
+automation/node_modules/
+automation/playwright-report/
+automation/test-results/
+automation/blob-report/
+
+# Local environment & auth session state (never commit tokens/cookies)
+.env
+automation/.env
+automation/fixtures/.auth/
+*.auth.json
+
+# Staging folder for Google Drive upload
+Avinash_Singh_CampusPe_QA_Assignment/
+
+# OS files
+.DS_Store
+Thumbs.db

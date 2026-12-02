@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Final QA Summary Report — CampusPe Pre-Production</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; line-height: 1.5; font-size: 11px; margin: 0; }
+    h1 { color: #0f172a; font-size: 20px; border-bottom: 2px solid #2563eb; padding-bottom: 6px; margin-bottom: 10px; }
+    h2 { color: #1d4ed8; font-size: 13px; margin-top: 16px; margin-bottom: 6px; border-left: 3px solid #2563eb; padding-left: 8px; page-break-after: avoid; }
+    p, li { margin: 4px 0; }
+    ul { padding-left: 18px; }
+    .meta { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+    .badge-red { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 10px; }
+    th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 14px; }
+    .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; text-align: center; }
+    .kpi strong { display: block; font-size: 16px; color: #0f172a; }
+    .kpi span { font-size: 9px; color: #475569; text-transform: uppercase; }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Final QA Summary Report — CampusPe Pre-Production Platform</h1>
+  <div class="meta">
+    <strong>Target Application:</strong> <code>https://preprod-5927.campuspe.com/</code> &nbsp;|&nbsp;
+    <strong>API Origin:</strong> <code>https://api-preprod.campuspe.com</code><br />
+    <strong>Evaluation Date:</strong> 2 December 2026 &nbsp;|&nbsp;
+    <strong>Release Assessment:</strong> <span class="badge badge-red">Not recommended for release</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><strong>45</strong><span>Total Test Cases</span></div>
+    <div class="kpi"><strong>36</strong><span>Executed</span></div>
+    <div class="kpi"><strong>25</strong><span>Passed (69.44%)</span></div>
+    <div class="kpi"><strong>11</strong><span>Failed</span></div>
+    <div class="kpi"><strong>10</strong><span>Confirmed Bugs</span></div>
+  </div>
+
+  <h2>1. Project Introduction</h2>
+  <p>Independent end-to-end Quality Assurance evaluation of the CampusPe Pre-Production platform covering exploratory inventory, test planning, live DevTools functional/API/UI execution, Playwright TypeScript POM automation, defect triage, and release readiness assessment.</p>
+
+  <h2>2. Application Overview</h2>
+  <p>CampusPe provides candidate career discovery and automation tools: <code>Overview</code> (AI prompt &amp; activity), <code>Jobs</code> (<code>3,905</code> India / <code>19,572</code> Worldwide listings), <code>Applications</code> tracker, <code>Tracker Inbox</code>, 7-step <code>Resume &amp; Profile</code> builder, <code>Password &amp; Security</code>, <code>Help &amp; Support</code>, <code>Auto Apply</code> Chrome extension onboarding, and <code>Colleges Soon</code> / <code>Employers Soon</code> waitlist pages.</p>
+
+  <h2>3. Testing Scope</h2>
+  <p><strong>In-Scope:</strong> All 19+ dashboard modules, global navigation, Coming Soon routes, 18 observed API calls, validation rules, and responsive viewports (<code>1920x1080</code>, <code>1366x768</code>, <code>768x1024</code>, <code>390x844</code>).<br/>
+  <strong>Out-of-Scope:</strong> Live job application submissions, destructive profile/credential edits, brute-force/XSS/SQLi exploitation, load testing, and production URLs.</p>
+
+  <h2>4. Testing Methodology</h2>
+  <p>Executed across 14 testing types: Functional, Positive, Negative, Boundary, Edge-Case, Exploratory, Integration, Regression, Smoke, Usability, Responsive, Accessibility, Authentication, and API testing via live Chrome DevTools inspection and a Playwright TypeScript POM suite.</p>
+
+  <h2>5. Test Coverage</h2>
+  <p><strong>45 test cases</strong> across 9 modules (<code>Documentation/Test-Cases.xlsx</code>) paired with <strong>31 automated Playwright TypeScript tests</strong> across 6 spec files (<code>smoke.spec.ts</code>, <code>jobs-and-ai.spec.ts</code>, <code>profile-validation.spec.ts</code>, <code>routing-and-bugs.spec.ts</code>, <code>responsive.spec.ts</code>, <code>api.spec.ts</code>).</p>
+
+  <h2>6. Execution Statistics</h2>
+  <table>
+    <tr><th>Metric</th><th>Count</th><th>Percentage / Notes</th></tr>
+    <tr><td>Total Planned Test Cases</td><td>45</td><td>100.00%</td></tr>
+    <tr><td>Executed (Pass + Fail)</td><td>36</td><td>80.00% (Live Chrome DevTools verification)</td></tr>
+    <tr><td>Passed</td><td>25</td><td>69.44% of executed (55.56% of total)</td></tr>
+    <tr><td>Failed</td><td>11</td><td>30.56% of executed (24.44% of total)</td></tr>
+    <tr><td>Blocked</td><td>7</td><td>15.56% (No-apply safety rule, empty data, pre-auth preservation)</td></tr>
+    <tr><td>Not Run</td><td>2</td><td>4.44% (Pending local Playwright CLI execution)</td></tr>
+  </table>
+
+  <h2>7. Confirmed Defects</h2>
+  <table>
+    <tr><th>Bug ID</th><th>Severity / Priority</th><th>Summary</th><th>Module</th></tr>
+    <tr><td>BUG-01</td><td>High / P1</td><td>Direct URL navigation &amp; refresh on <code>/coming-soon/*</code> returns HTTP 404</td><td>Colleges &amp; Employers</td></tr>
+    <tr><td>BUG-02</td><td>High / P1</td><td>User profile buttons (<code>A Avinash</code>) open no dropdown menu (no UI Logout)</td><td>Global Nav / Auth</td></tr>
+    <tr><td>BUG-03</td><td>High / P0</td><td><code>GET /api/profile</code> returns plaintext <code>platformPassword</code>; billing API reports <code>mode: "prod"</code></td><td>API / Security</td></tr>
+    <tr><td>BUG-04</td><td>Medium / P1</td><td>AI prompt &gt;200 chars lacks client limit &amp; returns 400 <code>"Could not save LinkedIn setup"</code></td><td>AI Search / API</td></tr>
+    <tr><td>BUG-05</td><td>Medium / P2</td><td>Job Category/Skills misclassified (<code>MS Fabric Specialist</code> &rarr; <code>Doctors &amp; Medical</code>)</td><td>Jobs Discovery</td></tr>
+    <tr><td>BUG-06</td><td>Medium / P2</td><td>Floating AI bar overlaps job card actions on Desktop and first card on Mobile (390x844)</td><td>UI/UX &amp; Responsive</td></tr>
+    <tr><td>BUG-07</td><td>Medium / P2</td><td>Tablet (768x1024) wraps top-bar <code>Soon</code> pills &amp; squeezes cards / wraps <code>Apply</code></td><td>UI/UX &amp; Responsive</td></tr>
+    <tr><td>BUG-08</td><td>Medium / P2</td><td>Open Job Details drawer ignores background <code>View Details</code> clicks until closed</td><td>Jobs Discovery</td></tr>
+    <tr><td>BUG-09</td><td>Low / P2</td><td>Sticky top header blurs <code>Help &amp; Support</code> <code>h1</code>; searchbox lacks initial <code>aria-label</code></td><td>Help &amp; Accessibility</td></tr>
+    <tr><td>BUG-10</td><td>Low / P3</td><td>Top-bar <code>Jobs</code> link no-op on <code>?section=discover</code>; mobile nav labels differ from desktop</td><td>Global Navigation</td></tr>
+  </table>
+
+  <h2>8. Critical Findings</h2>
+  <ul>
+    <li><strong>Plaintext Secret &amp; Prod Billing Mode (BUG-03):</strong> <code>GET /api/profile</code> exposes <code>platformPassword</code> in plaintext, and <code>GET /api/billing/plans</code> on pre-prod reports Razorpay <code>mode: "prod"</code>.</li>
+    <li><strong>Missing Logout Path (BUG-02):</strong> Users cannot log out from either profile button despite <code>aria-haspopup="menu"</code> attributes.</li>
+    <li><strong>Broken Deep-Links (BUG-01):</strong> Direct/refreshed <code>/coming-soon/*</code> URLs serve HTTP 404.</li>
+  </ul>
+
+  <h2>9. UI/UX Findings</h2>
+  <p>Desktop views render cleanly apart from the fixed bottom AI bar overlapping the lowest visible card row and Help heading blur. Mobile (<code>390x844</code>) switches cleanly to bottom tabs and <code>More filters</code> but suffers floating AI bar overlap over the first job card. Tablet (<code>768x1024</code>) keeps the sidebar expanded, causing card truncation and button wrapping.</p>
+
+  <h2>10. API Testing Findings</h2>
+  <p>Inspected 18 requests on <code>api-preprod.campuspe.com</code>. Positive findings include scoped CORS, HSTS, <code>SAMEORIGIN</code>, <code>nosniff</code>, and graceful empty arrays. Key issues are plaintext <code>platformPassword</code> (<code>BUG-03</code>), Razorpay <code>mode: "prod"</code> (<code>BUG-03</code>), copy-pasted <code>"LinkedIn setup"</code> 400 error on <code>/api/jobs/live</code> (<code>BUG-04</code>), and continuous background polling to <code>/api/platform/runs/active?platform=linkedin</code>.</p>
+
+  <h2>11. Automation Coverage</h2>
+  <p>Built a maintainable Playwright TypeScript POM project in <code>automation/</code> featuring 8 page objects (<code>BasePage</code>, <code>SidebarNav</code>, <code>OverviewPage</code>, <code>JobsPage</code>, <code>ApplicationsPage</code>, <code>TrackerInboxPage</code>, <code>ProfilePage</code>, <code>HelpPage</code>), reusable fixtures, <code>storageState</code> helper (<code>auth:save</code>), and 31 automated specs across Chromium, Firefox, WebKit, and Mobile Chrome.</p>
+
+  <h2>12. Blocked Functionalities</h2>
+  <p>7 planned test cases were marked <strong>Blocked</strong>: live job application submissions (assignment safety rule), populated Applications/Inbox rows (0 applications), live Resume upload / Profile save mutations (data preservation), Login form validation (active session + <code>BUG-02</code>), and voice/extension installs.</p>
+
+  <h2>13. Testing Limitations</h2>
+  <p>Only Candidate (<code>Free</code>) role access was available; <code>Colleges</code> and <code>Employers</code> portals are unlaunched placeholders; agent sandbox lacked <code>powershell</code> in <code>%PATH%</code> for direct CLI execution, so functional/API/responsive checks were executed directly against live Chrome DevTools (<code>127.0.0.1:9222</code>).</p>
+
+  <h2>14. Risk Assessment</h2>
+  <p>Highest release risks stem from pre-prod Razorpay <code>mode: "prod"</code> configuration, plaintext password exposure in <code>/api/profile</code>, non-functional UI Logout, and unverified end-to-end job apply / resume parser write paths.</p>
+
+  <h2>15. Recommendations</h2>
+  <ol>
+    <li>Remove plaintext <code>platformPassword</code> from <code>GET /api/profile</code> and switch pre-prod Razorpay billing to <code>mode: "test"</code>.</li>
+    <li>Fix user dropdown menu handlers to expose an accessible <strong>Logout</strong> flow and add SPA fallback routing for <code>/coming-soon/*</code>.</li>
+    <li>Add <code>maxLength=200</code> + clear error text on AI Search, dock the floating AI bar cleanly, auto-collapse sidebar at <code>768px</code>, and refine job category/skill mapping.</li>
+  </ol>
+
+  <h2>16. Release Readiness Assessment</h2>
+  <p><strong>Decision: Not recommended for release.</strong> Three High-severity defects (<code>BUG-01</code>, <code>BUG-02</code>, <code>BUG-03</code>) and seven blocked transactional workflows must be resolved and re-verified before production sign-off.</p>
+
+  <h2>17. Final Conclusion</h2>
+  <p>CampusPe Pre-Production offers a solid job discovery and profile setup core (69.44% pass rate on executed checks), but requires P0/P1 security, auth-menu, SPA routing, and responsive layout fixes prior to release.</p>
+</body>
+</html>
